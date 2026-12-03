@@ -1,4 +1,3 @@
-import { expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import { extname, join, normalize, sep } from 'node:path'
@@ -73,12 +72,12 @@ try {
   const previewCanvas = page.locator('.Viewlet.Preview #tree')
 
   await page.goto(url)
-  await expect(sourceFirstLine).toBeVisible()
-  await expect(previewCanvas).toBeVisible()
+  await sourceFirstLine.waitFor({ state: 'visible', timeout: 5000 })
+  await previewCanvas.waitFor({ state: 'visible', timeout: 5000 })
 
   await page.reload()
-  await expect(sourceFirstLine).toBeVisible()
-  await expect(previewCanvas).toBeVisible()
+  await sourceFirstLine.waitFor({ state: 'visible', timeout: 5000 })
+  await previewCanvas.waitFor({ state: 'visible', timeout: 5000 })
 } finally {
   await browser.close()
   server.close()
