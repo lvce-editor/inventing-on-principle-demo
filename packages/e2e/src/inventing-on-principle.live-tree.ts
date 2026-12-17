@@ -2,12 +2,12 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'inventing-on-principle.live-tree'
 
-export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Main }) => {
+export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Main, Panel }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const otherUri = `${tmpDir}/other.html`
   await FileSystem.writeFile(otherUri, '<p>Other editor</p>')
   await Main.openUri(otherUri)
-  await Command.execute('Layout.showPanel', 'Problems')
+  await Panel.open('Problems')
 
   await Extension.activateByEvent('onCommand:inventingOnPrinciple.openLiveTree', '', 2)
   await Command.executeExtensionCommand('inventingOnPrinciple.openLiveTree')
