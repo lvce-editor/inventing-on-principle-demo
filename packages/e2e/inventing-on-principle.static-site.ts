@@ -1,7 +1,7 @@
+import { chromium } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import { extname, join, normalize, sep } from 'node:path'
-import { chromium } from 'playwright'
 
 const pathPrefix = '/inventing-on-principle-demo'
 const staticRoot = join(import.meta.dirname, '..', '..', '.tmp', 'static')
